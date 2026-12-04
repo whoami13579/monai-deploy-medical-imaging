@@ -1,0 +1,25 @@
+Official TorchScript model and forward output
+<repo>/.assets/imaging-venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+classes ('AbdomenCT', 'BreastMRI', 'CXR', 'ChestCT', 'Hand', 'HeadCT')
+preprocessed (1, 1, 64, 64) torch.float32 0.0 1.0
+def forward(self,
+    input: Tensor) -> Tensor:
+  relu = self.relu
+  pool = self.pool
+  flatten = self.flatten
+  out = self.out
+  input0 = (relu).forward(input, )
+  input1 = (pool).forward(input0, )
+  input2 = (flatten).forward(input1, )
+  return (out).forward(input2, )
+
+def forward(self,
+    input: Tensor) -> Tensor:
+  weight = self.weight
+  bias = self.bias
+  _0 = __torch__.torch.nn.functional.linear(input, weight, bias, )
+  return _0
+
+raw [[0.13993652164936066, 0.02978336811065674, -0.07937796413898468, -0.13702407479286194, 0.1308446228504181, -0.19556620717048645]] sum -0.11140371859073639
+softmax [[0.19369415938854218, 0.17349126935005188, 0.1555497944355011, 0.146836519241333, 0.19194109737873077, 0.13848717510700226]]

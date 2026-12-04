@@ -1,0 +1,19 @@
+$ env HOLOSCAN_INPUT_PATH=upstream/simple_imaging_app/input HOLOSCAN_OUTPUT_PATH=runs/lab1/baseline python upstream/simple_imaging_app/app.py
+<repo>/.assets/imaging-venv/lib/python3.12/site-packages/holoscan/core/__init__.py:106: RuntimeWarning: Current stack size (8.0 MB) is below the recommended minimum (32.0 MB). This may cause segmentation faults or crashes. Consider increasing the stack size with 'ulimit -s 32768', or if using Docker, launch the container with '--ulimit stack=33554432'.
+  warnings.warn(
+Traceback (most recent call last):
+  File "<repo>/upstream/simple_imaging_app/app.py", line 15, in <module>
+    from gaussian_operator import GaussianOperator
+  File "<repo>/upstream/simple_imaging_app/gaussian_operator.py", line 14, in <module>
+    from monai.deploy.core import ConditionType, Fragment, Operator, OperatorSpec
+  File "<repo>/.assets/imaging-venv/lib/python3.12/site-packages/monai/deploy/__init__.py", line 23, in <module>
+    from . import _version, conditions, core, exceptions, logger, resources, utils
+  File "<repo>/.assets/imaging-venv/lib/python3.12/site-packages/monai/deploy/conditions/__init__.py", line 13, in <module>
+    from holoscan.conditions import *
+  File "<repo>/.assets/imaging-venv/lib/python3.12/site-packages/holoscan/__init__.py", line 25, in <module>
+    from . import core, gxf
+  File "<repo>/.assets/imaging-venv/lib/python3.12/site-packages/holoscan/core/__init__.py", line 121, in <module>
+    from ..graphs._graphs import FragmentGraph, OperatorGraph
+  File "<repo>/.assets/imaging-venv/lib/python3.12/site-packages/holoscan/graphs/__init__.py", line 24, in <module>
+    from ._graphs import FragmentFlowGraph, OperatorFlowGraph
+ImportError: libcudart.so.12: cannot open shared object file: No such file or directory

@@ -1,0 +1,3 @@
+$ docker images --filter reference=homework-simple-baseline-x64-workstation-dgpu-linux-amd64:1.0
+IMAGE                                                           ID             DISK USAGE   CONTENT SIZE   EXTRA
+homework-simple-baseline-x64-workstation-dgpu-linux-amd64:1.0   e8499923af9f       6.98GB         2.54GB        

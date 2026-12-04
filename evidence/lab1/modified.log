@@ -1,0 +1,24 @@
+$ env HOLOSCAN_INPUT_PATH=upstream/simple_imaging_app/input HOLOSCAN_OUTPUT_PATH=runs/lab1/modified python apps/simple_imaging/app.py
+<repo>/.assets/imaging-venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[info] [fragment.cpp:1186] Loading extensions from configs...
+[2026-12-04 14:04:50,892] [INFO] (root) - Parsed args: Namespace(log_level=None, input=None, output=None, model=None, workdir=None, triton_server_netloc=None, argv=['apps/simple_imaging/app.py'])
+[2026-12-04 14:04:50,892] [INFO] (root) - AppContext object: AppContext(input_path=upstream/simple_imaging_app/input, output_path=runs/lab1/modified, model_path=models, workdir=), triton_server_netloc=
+[2026-12-04 14:04:50,892] [INFO] (root) - sample_data_path: upstream/simple_imaging_app/input
+[info] [gxf_executor.cpp:400] Creating context
+[info] [gxf_executor.cpp:2427] Activating Graph...
+[info] [gxf_executor.cpp:2607] Running Graph...
+[info] [gxf_executor.cpp:2609] Waiting for completion...
+[info] [greedy_scheduler.cpp:191] Scheduling 4 entities
+[info] [greedy_scheduler.cpp:405] Scheduler stopped: Some entities are waiting for execution, but there are no periodic or async entities to get out of the deadlock.
+[info] [greedy_scheduler.cpp:435] Scheduler finished.
+[info] [gxf_executor.cpp:2616] Deactivating Graph...
+[info] [gxf_executor.cpp:2625] Graph execution finished.
+[info] [gxf_executor.cpp:435] Destroying context
+[2026-12-04 14:04:52,302] [INFO] (root) - End __main__
+Number of times operator sobel_op whose class is defined in sobel_operator called: 1
+Input from: upstream/simple_imaging_app/input, whose absolute path: <repo>/upstream/simple_imaging_app/input
+Number of times operator median_op whose class is defined in median_operator called: 1
+Number of times operator gaussian_op whose class is defined in gaussian_operator called: 1
+Data type of output: <class 'numpy.ndarray'>, max = 0.12
+Data type of output post conversion: <class 'numpy.ndarray'>, max = 30

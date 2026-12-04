@@ -1,0 +1,171 @@
+diff --git a/upstream/simple_imaging_app/app.py b/apps/simple_imaging/app.py
+index 82556ff..2516afe 100644
+--- a/upstream/simple_imaging_app/app.py
++++ b/apps/simple_imaging/app.py
+@@ -13,6 +13,7 @@ import logging
+ from pathlib import Path
+ 
+ from gaussian_operator import GaussianOperator
++from intensity_clipping_operator import IntensityClippingOperator
+ from median_operator import MedianOperator
+ from sobel_operator import SobelOperator
+ 
+@@ -37,11 +38,7 @@ class App(Application):
+     version = "0.1.0"
+ 
+     def compose(self):
+-        """This application has three operators.
+-
+-        Each operator has a single input and a single output port.
+-        Each operator performs some kind of image processing function.
+-        """
++        """Connect the four operators through their in-memory image ports."""
+ 
+         # Use Commandline options over environment variables to init context.
+         app_context: AppContext = Application.init_app_context(self.argv)
+@@ -54,25 +51,12 @@ class App(Application):
+         # Also note the CountCondition of 1 on the first operator, indicating to the application executor
+         # to invoke this operator, hence the pipeline, only once.
+         sobel_op = SobelOperator(self, CountCondition(self, 1), input_path=sample_data_path, name="sobel_op")
+-        median_op = MedianOperator(self, name="median_op")
++        median_op = MedianOperator(self, kernel_size=5, name="median_op")
++        clip_op = IntensityClippingOperator(self, lower=0.0, upper=0.12, name="clip_op")
+         gaussian_op = GaussianOperator(self, output_folder=output_data_path, name="gaussian_op")
+-        self.add_flow(
+-            sobel_op,
+-            median_op,
+-            {
+-                ("out1", "in1"),
+-            },
+-        )
+-        self.add_flow(
+-            median_op,
+-            gaussian_op,
+-            {
+-                (
+-                    "out1",
+-                    "in1",
+-                )
+-            },
+-        )
++        self.add_flow(sobel_op, median_op, {("out1", "in1")})
++        self.add_flow(median_op, clip_op, {("out1", "in1")})
++        self.add_flow(clip_op, gaussian_op, {("out1", "in1")})
+ 
+ 
+ if __name__ == "__main__":
+diff --git a/upstream/simple_imaging_app/median_operator.py b/apps/simple_imaging/median_operator.py
+index db92ac0..8214379 100644
+--- a/upstream/simple_imaging_app/median_operator.py
++++ b/apps/simple_imaging/median_operator.py
+@@ -23,7 +23,7 @@ class MedianOperator(Operator):
+     """
+ 
+     # Define __init__ method with super().__init__() if you want to override the default behavior.
+-    def __init__(self, fragment: Fragment, *args, **kwargs):
++    def __init__(self, fragment: Fragment, *args, kernel_size: int = 5, **kwargs):
+         """Create an instance to be part of the given application (fragment).
+ 
+         Args:
+@@ -31,6 +31,7 @@ class MedianOperator(Operator):
+         """
+ 
+         self.index = 0
++        self.kernel_size = kernel_size
+ 
+         # Need to call the base class constructor last
+         super().__init__(fragment, *args, **kwargs)
+@@ -40,10 +41,12 @@ class MedianOperator(Operator):
+         spec.output("out1")
+ 
+     def compute(self, op_input, op_output, context):
++        import numpy as np
+         from skimage.filters import median
+ 
+         self.index += 1
+         print(f"Number of times operator {self.name} whose class is defined in {__name__} called: {self.index}")
+         data_in = op_input.receive("in1")
+-        data_out = median(data_in)
++        footprint = np.ones((self.kernel_size, self.kernel_size, 1), dtype=bool)
++        data_out = median(data_in, footprint=footprint)
+         op_output.emit(data_out, "out1")
+diff --git a/upstream/simple_imaging_app/app.yaml b/apps/simple_imaging/app.yaml
+index a2dc901..5cb4e8f 100644
+--- a/upstream/simple_imaging_app/app.yaml
++++ b/apps/simple_imaging/app.yaml
+@@ -15,10 +15,10 @@
+ # limitations under the License.
+ ---
+ application:
+-  title: MONAI Deploy App Package - Simple Imaging App
+-  version: 1.0
+-  inputFormats: ["file"]
+-  outputFormats: ["file"]
++  title: MONAI Deploy App Package - Simple Imaging App with Intensity Clipping
++  version: "1.0"
++  input-formats: ["file"]
++  output-formats: ["file"]
+ 
+ resources:
+   cpu: 1
+diff --git a/upstream/simple_imaging_app/requirements.txt b/apps/simple_imaging/requirements.txt
+index 613bfd9..67b2fcc 100644
+--- a/upstream/simple_imaging_app/requirements.txt
++++ b/apps/simple_imaging/requirements.txt
+@@ -1,2 +1,10 @@
+-scikit-image
+-setuptools>=59.5.0 # for pkg_resources
+\ No newline at end of file
++# pip 26.3 generated a launcher incompatible with Ubuntu 24.04 system pip.
++pip==25.3
++monai-deploy-app-sdk==3.5.0
++holoscan-cu12==3.10.0
++holoscan-cli==3.10.0
++scikit-image==0.25.2
++setuptools==80.9.0
++numpy==1.26.4
++scipy==1.17.0
++pillow==11.3.0
+diff --git a/apps/simple_imaging/intensity_clipping_operator.py b/apps/simple_imaging/intensity_clipping_operator.py
+new file mode 100644
+index 0000000..2004955
+--- /dev/null
++++ b/apps/simple_imaging/intensity_clipping_operator.py
+@@ -0,0 +1,37 @@
++"""Limit Sobel edge magnitudes between the median and Gaussian stages."""
++
++import math
++
++import numpy as np
++
++from monai.deploy.core import Image, Operator, OperatorSpec
++
++
++def clip_intensity(array: np.ndarray, lower: float, upper: float) -> np.ndarray:
++    if not (math.isfinite(lower) and math.isfinite(upper) and 0 <= lower <= upper <= 1):
++        raise ValueError("Clip bounds must satisfy 0 <= lower <= upper <= 1.")
++    if not isinstance(array, np.ndarray) or not np.issubdtype(array.dtype, np.floating):
++        raise TypeError("Clipping expects a floating-point image array.")
++    if array.ndim != 3 or array.shape[-1] != 3 or not array.size or not np.isfinite(array).all():
++        raise ValueError("Clipping expects a non-empty, finite H×W×3 image.")
++    return np.clip(array, lower, upper).astype(array.dtype, copy=False)
++
++
++class IntensityClippingOperator(Operator):
++    def __init__(self, fragment, *args, lower=0.0, upper=0.12, **kwargs):
++        self.lower = lower
++        self.upper = upper
++        super().__init__(fragment, *args, **kwargs)
++
++    def setup(self, spec: OperatorSpec):
++        spec.input("in1")
++        spec.output("out1")
++
++    def compute(self, op_input, op_output, context):
++        image = op_input.receive("in1")
++        if isinstance(image, Image):
++            clipped = clip_intensity(image.asnumpy(), self.lower, self.upper)
++            result = Image(clipped, metadata=image.metadata().copy())
++        else:
++            result = clip_intensity(image, self.lower, self.upper)
++        op_output.emit(result, "out1")

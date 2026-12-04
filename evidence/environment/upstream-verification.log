@@ -1,0 +1,14 @@
+upstream/mednist_classifier_monaideploy/app.yaml: OK
+upstream/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py: OK
+upstream/mednist_classifier_monaideploy/requirements.txt: OK
+upstream/simple_imaging_app/__init__.py: OK
+upstream/simple_imaging_app/__main__.py: OK
+upstream/simple_imaging_app/_version.py: OK
+upstream/simple_imaging_app/app.py: OK
+upstream/simple_imaging_app/app.yaml: OK
+upstream/simple_imaging_app/final_output.png: OK
+upstream/simple_imaging_app/gaussian_operator.py: OK
+upstream/simple_imaging_app/input/brain_mr_input.jpg: OK
+upstream/simple_imaging_app/median_operator.py: OK
+upstream/simple_imaging_app/requirements.txt: OK
+upstream/simple_imaging_app/sobel_operator.py: OK

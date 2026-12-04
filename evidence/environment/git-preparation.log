@@ -1,0 +1,9 @@
+$ git status --short --branch
+## feat/complete-monai-deploy-homework
+$ git remote -v
+origin	git@github.com:whoami13579/monai-deploy-medical-imaging.git (fetch)
+origin	git@github.com:whoami13579/monai-deploy-medical-imaging.git (push)
+$ gh api <repo> --jq "{default_branch,size}"
+{"default_branch":"main","size":0}
+$ git log -1 --oneline main
+06319be Initialize homework repository

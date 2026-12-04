@@ -1,0 +1,12 @@
+$ monai-deploy run homework-mednist-x64-workstation-dgpu-linux-amd64:1.0 -i .assets/input/AbdomenCT_007000.jpeg -o runs/maps/mednist/official -l DEBUG
+usage: monai-deploy run [-h] [-l {DEBUG,INFO,WARN,ERROR,CRITICAL}]
+                        [--address ADDRESS] [--driver] [-i <input>]
+                        [-o <output>] [-f FRAGMENTS] [--worker]
+                        [--worker-address WORKER_ADDRESS] [--rm]
+                        [--config CONFIG] [--name NAME] [--health-check]
+                        [-n NETWORK] [--nic NIC] [--use-all-nics] [-r] [-q]
+                        [--shm-size SHM_SIZE] [--terminal]
+                        [--device DEVICE [DEVICE ...]] [--gpus GPUS]
+                        [--uid UID] [--gid GID]
+                        <image[:tag]>
+monai-deploy run: error: argument -i/--input: Expected directory path: '<repo>/.assets/input/AbdomenCT_007000.jpeg' is not a directory

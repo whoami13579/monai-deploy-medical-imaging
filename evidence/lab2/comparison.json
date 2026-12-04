@@ -1,0 +1,82 @@
+{
+  "samples": [
+    {
+      "sample": "official",
+      "baseline": "AbdomenCT",
+      "image": "AbdomenCT_007000.jpeg",
+      "prediction": "AbdomenCT",
+      "confidence": 0.19369415938854218,
+      "model_version": "sha256:cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319",
+      "inference_time_ms": 396.530872,
+      "review_required": true
+    },
+    {
+      "sample": "AbdomenCT",
+      "baseline": "AbdomenCT",
+      "image": "000000.jpeg",
+      "prediction": "AbdomenCT",
+      "confidence": 0.19123360514640808,
+      "model_version": "sha256:cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319",
+      "inference_time_ms": 486.120159,
+      "review_required": true
+    },
+    {
+      "sample": "BreastMRI",
+      "baseline": "AbdomenCT",
+      "image": "000000.jpeg",
+      "prediction": "AbdomenCT",
+      "confidence": 0.1912117600440979,
+      "model_version": "sha256:cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319",
+      "inference_time_ms": 431.658471,
+      "review_required": true
+    },
+    {
+      "sample": "CXR",
+      "baseline": "AbdomenCT",
+      "image": "000000.jpeg",
+      "prediction": "AbdomenCT",
+      "confidence": 0.21724754571914673,
+      "model_version": "sha256:cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319",
+      "inference_time_ms": 579.219573,
+      "review_required": true
+    },
+    {
+      "sample": "ChestCT",
+      "baseline": "Hand",
+      "image": "000000.jpeg",
+      "prediction": "Hand",
+      "confidence": 0.17613326013088226,
+      "model_version": "sha256:cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319",
+      "inference_time_ms": 703.946994,
+      "review_required": true
+    },
+    {
+      "sample": "Hand",
+      "baseline": "AbdomenCT",
+      "image": "000000.jpeg",
+      "prediction": "AbdomenCT",
+      "confidence": 0.21024098992347717,
+      "model_version": "sha256:cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319",
+      "inference_time_ms": 625.497287,
+      "review_required": true
+    },
+    {
+      "sample": "HeadCT",
+      "baseline": "AbdomenCT",
+      "image": "000000.jpeg",
+      "prediction": "AbdomenCT",
+      "confidence": 0.20640303194522858,
+      "model_version": "sha256:cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319",
+      "inference_time_ms": 558.069032,
+      "review_required": true
+    }
+  ],
+  "policy_threshold_0.1": {
+    "image": "AbdomenCT_007000.jpeg",
+    "prediction": "AbdomenCT",
+    "confidence": 0.19369415938854218,
+    "model_version": "sha256:cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319",
+    "inference_time_ms": 688.973064,
+    "review_required": false
+  }
+}

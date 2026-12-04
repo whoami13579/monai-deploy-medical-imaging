@@ -1,0 +1,3 @@
+Input (512, 416, 3) uint8; Sobel (512, 416, 3) float64; modified (512, 416, 3) uint8
+Sobel max 0.440986887; median max 0.275787177; clipped max 0.120000000; clipped samples 26970
+Recomputed Gaussian image is pixel-identical to the modified graph output.
