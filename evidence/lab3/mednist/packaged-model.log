@@ -1,0 +1,2 @@
+$ docker run --rm --entrypoint sha256sum homework-mednist-x64-workstation-dgpu-linux-amd64:1.0 /opt/holoscan/models/classifier/classifier.zip
+cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319  /opt/holoscan/models/classifier/classifier.zip

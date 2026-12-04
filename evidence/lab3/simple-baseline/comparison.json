@@ -1,0 +1,12 @@
+{
+  "shape": [
+    512,
+    416,
+    3
+  ],
+  "dtype": "uint8",
+  "changed_pixels": 0,
+  "max_absolute_delta": 0,
+  "mean_absolute_delta": 0.0,
+  "identical_png_bytes": true
+}

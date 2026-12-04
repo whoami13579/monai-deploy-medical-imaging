@@ -1,0 +1,267 @@
+$ python -m pytest -m deployment
+============================= test session starts ==============================
+platform linux -- Python 3.12.10, pytest-8.4.2, pluggy-1.7.0
+rootdir: <repo>
+configfile: pytest.ini
+testpaths: tests
+plugins: typeguard-4.6.1
+collected 39 items / 36 deselected / 3 selected
+
+tests/test_deployment.py ..F                                             [100%]
+
+=================================== FAILURES ===================================
+__________________________ test_packaged_map[mednist] __________________________
+
+variant = 'mednist'
+tmp_path = PosixPath('/tmp/pytest-of-chu/pytest-6/test_packaged_map_mednist_0')
+
+    @pytest.mark.parametrize("variant", ["simple-baseline", "simple-modified", "mednist"])
+    def test_packaged_map(variant, tmp_path):
+        runs = Path(os.environ.get("HOMEWORK_RUNS", "runs"))
+        tag_file = runs / "maps" / variant / "tag.txt"
+        assert tag_file.is_file(), f"Build first with scripts/package_map.sh {variant}"
+        tag = tag_file.read_text().strip()
+        manifest = subprocess.run(["docker", "run", "--rm", tag, "show"], capture_output=True, text=True, check=True)
+        assert '"resources"' in manifest.stdout and '"command"' in manifest.stdout
+        if variant == "mednist":
+            kind = "mednist-map"
+            image = ".assets/input"
+            local = runs / "lab2/official/refactored/output.json"
+            output_name = "output.json"
+            assert '"classifier"' in manifest.stdout
+        else:
+            kind = "simple-map"
+            image = "upstream/simple_imaging_app/input"
+            local = runs / "lab1" / variant.removeprefix("simple-") / "final_output.png"
+            output_name = "final_output.png"
+        subprocess.run(
+            ["monai-deploy", "run", tag, "-i", image, "-o", str(tmp_path), "--rm"],
+            cwd=ROOT, timeout=180, check=True,
+        )
+>       compared = subprocess.run(
+            [sys.executable, "scripts/compare.py", kind, str(local), str(tmp_path / output_name)],
+            cwd=ROOT, capture_output=True, text=True, check=True,
+        )
+
+tests/test_deployment.py:36: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+input = None, capture_output = True, timeout = None, check = True
+popenargs = (['<repo>/.venv/bin/python', 'scripts/compare.py', 'mednist-map', 'runs/lab2/official/refactored/output.json', '/tmp/pytest-of-chu/pytest-6/test_packaged_map_mednist_0/output.json'],)
+kwargs = {'cwd': PosixPath('<repo>'), 'stderr': -1, 'stdout': -1, 'text': True}
+process = <Popen: returncode: 1 args: ['<repo>/.v...>
+stdout = ''
+stderr = 'Traceback (most recent call last):\n  File "<repo>/scripts/compare.py", line 64,...dError: [Errno 2] No such file or directory: \'/tmp/pytest-of-chu/pytest-6/test_packaged_map_mednist_0/output.json\'\n'
+retcode = 1
+
+    def run(*popenargs,
+            input=None, capture_output=False, timeout=None, check=False, **kwargs):
+        """Run command with arguments and return a CompletedProcess instance.
+    
+        The returned instance will have attributes args, returncode, stdout and
+        stderr. By default, stdout and stderr are not captured, and those attributes
+        will be None. Pass stdout=PIPE and/or stderr=PIPE in order to capture them,
+        or pass capture_output=True to capture both.
+    
+        If check is True and the exit code was non-zero, it raises a
+        CalledProcessError. The CalledProcessError object will have the return code
+        in the returncode attribute, and output & stderr attributes if those streams
+        were captured.
+    
+        If timeout (seconds) is given and the process takes too long,
+         a TimeoutExpired exception will be raised.
+    
+        There is an optional argument "input", allowing you to
+        pass bytes or a string to the subprocess's stdin.  If you use this argument
+        you may not also use the Popen constructor's "stdin" argument, as
+        it will be used internally.
+    
+        By default, all communication is in bytes, and therefore any "input" should
+        be bytes, and the stdout and stderr will be bytes. If in text mode, any
+        "input" should be a string, and stdout and stderr will be strings decoded
+        according to locale encoding, or by "encoding" if set. Text mode is
+        triggered by setting any of text, encoding, errors or universal_newlines.
+    
+        The other arguments are the same as for the Popen constructor.
+        """
+        if input is not None:
+            if kwargs.get('stdin') is not None:
+                raise ValueError('stdin and input arguments may not both be used.')
+            kwargs['stdin'] = PIPE
+    
+        if capture_output:
+            if kwargs.get('stdout') is not None or kwargs.get('stderr') is not None:
+                raise ValueError('stdout and stderr arguments may not be used '
+                                 'with capture_output.')
+            kwargs['stdout'] = PIPE
+            kwargs['stderr'] = PIPE
+    
+        with Popen(*popenargs, **kwargs) as process:
+            try:
+                stdout, stderr = process.communicate(input, timeout=timeout)
+            except TimeoutExpired as exc:
+                process.kill()
+                if _mswindows:
+                    # Windows accumulates the output in a single blocking
+                    # read() call run on child threads, with the timeout
+                    # being done in a join() on those threads.  communicate()
+                    # _after_ kill() is required to collect that and add it
+                    # to the exception.
+                    exc.stdout, exc.stderr = process.communicate()
+                else:
+                    # POSIX _communicate already populated the output so
+                    # far into the TimeoutExpired exception.
+                    process.wait()
+                raise
+            except:  # Including KeyboardInterrupt, communicate handled that.
+                process.kill()
+                # We don't call process.wait() as .__exit__ does that for us.
+                raise
+            retcode = process.poll()
+            if check and retcode:
+>               raise CalledProcessError(retcode, process.args,
+                                         output=stdout, stderr=stderr)
+E               subprocess.CalledProcessError: Command '['<repo>/.venv/bin/python', 'scripts/compare.py', 'mednist-map', 'runs/lab2/official/refactored/output.json', '/tmp/pytest-of-chu/pytest-6/test_packaged_map_mednist_0/output.json']' returned non-zero exit status 1.
+
+../../.local/share/uv/python/cpython-3.12.10-linux-x86_64-gnu/lib/python3.12/subprocess.py:571: CalledProcessError
+----------------------------- Captured stdout call -----------------------------
+ef03416b5a24c68e3d15aea24aada3b375d01144b782f0787aaa1f992ed126a5
+2026-12-04 06:23:39 [INFO] Launching application python3 /opt/holoscan/app ...
+
+/home/holoscan/.local/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+
+  import pkg_resources
+
+Traceback (most recent call last):
+
+  File "/home/holoscan/.local/lib/python3.12/site-packages/monai/utils/module.py", line 187, in load_submodules
+
+    mod = import_module(name)
+
+          ^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+
+    return _bootstrap._gcd_import(name[level:], package, level)
+
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/home/holoscan/.local/lib/python3.12/site-packages/monai/deploy/operators/__init__.py", line 40, in <module>
+
+    from . import decoder_nvimgcodec
+
+  File "/home/holoscan/.local/lib/python3.12/site-packages/monai/deploy/operators/decoder_nvimgcodec.py", line 66, in <module>
+
+    from pydicom.pixels.common import PhotometricInterpretation as PI  # noqa: N817
+
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ModuleNotFoundError: No module named 'pydicom'
+
+
+
+The above exception was the direct cause of the following exception:
+
+
+
+Traceback (most recent call last):
+
+  File "<frozen runpy>", line 198, in _run_module_as_main
+
+  File "<frozen runpy>", line 88, in _run_code
+
+  File "/opt/holoscan/app/__main__.py", line 1, in <module>
+
+    from app import App
+
+  File "/opt/holoscan/app/app.py", line 6, in <module>
+
+    from monai.deploy.conditions import CountCondition
+
+  File "/home/holoscan/.local/lib/python3.12/site-packages/monai/__init__.py", line 101, in <module>
+
+    load_submodules(sys.modules[__name__], False, exclude_pattern=excludes)
+
+  File "/home/holoscan/.local/lib/python3.12/site-packages/monai/utils/module.py", line 200, in load_submodules
+
+    raise type(e)(f"{e}\n{msg}").with_traceback(e.__traceback__) from e  # raise with modified message
+
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/home/holoscan/.local/lib/python3.12/site-packages/monai/utils/module.py", line 187, in load_submodules
+
+    mod = import_module(name)
+
+          ^^^^^^^^^^^^^^^^^^^
+
+  File "/usr/lib/python3.12/importlib/__init__.py", line 90, in import_module
+
+    return _bootstrap._gcd_import(name[level:], package, level)
+
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+  File "/home/holoscan/.local/lib/python3.12/site-packages/monai/deploy/operators/__init__.py", line 40, in <module>
+
+    from . import decoder_nvimgcodec
+
+  File "/home/holoscan/.local/lib/python3.12/site-packages/monai/deploy/operators/decoder_nvimgcodec.py", line 66, in <module>
+
+    from pydicom.pixels.common import PhotometricInterpretation as PI  # noqa: N817
+
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+ModuleNotFoundError: No module named 'pydicom'
+
+
+
+Multiple versions of MONAI may have been installed?
+
+Please see the installation guide: https://docs.monai.io/en/stable/installation.html
+
+
+
+2026-12-04 06:23:41 [INFO] Application exited with 1.
+
+----------------------------- Captured stderr call -----------------------------
+[2026-12-04 14:23:37,983] [INFO] (runner) - Checking dependencies...
+[2026-12-04 14:23:37,983] [INFO] (runner) - --> Verifying if "docker" is installed...
+
+[2026-12-04 14:23:37,983] [INFO] (runner) - --> Verifying if "docker-buildx" is installed...
+
+[2026-12-04 14:23:37,983] [INFO] (runner) - --> Verifying if "homework-mednist-x64-workstation-dgpu-linux-amd64:1.0" is available...
+
+[2026-12-04 14:23:38,140] [INFO] (runner) - Reading HAP/MAP manifest...
+[2026-12-04 14:23:38,360] [INFO] (runner) - --> Verifying if "nvidia-ctk" is installed...
+
+[2026-12-04 14:23:38,405] [INFO] (runner) - --> Verifying "nvidia-ctk" version...
+
+[2026-12-04 14:23:38,744] [INFO] (common) - Launching container (f6211f66df8c) using image 'homework-mednist-x64-workstation-dgpu-linux-amd64:1.0'...
+    container name:      adoring_goldberg
+    host name:           docker-desktop
+    network:             host
+    user:                1000:1000
+    ulimits:             memlock=-1:-1, stack=67108864:67108864
+    cap_add:             CAP_SYS_PTRACE
+    ipc mode:            host
+    shared memory size:  67108864
+    devices:             
+    group_add:           44
+[2026-12-04 14:23:42,084] [INFO] (common) - Container 'adoring_goldberg'(f6211f66df8c) exited with code 0.
+=============================== warnings summary ===============================
+.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20
+  <repo>/.venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+    import pkg_resources
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyPacked has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type SwigPyObject has no __module__ attribute
+
+<frozen importlib._bootstrap>:488
+  <frozen importlib._bootstrap>:488: DeprecationWarning: builtin type swigvarlink has no __module__ attribute
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_deployment.py::test_packaged_map[mednist] - subprocess.Call...
+=========== 1 failed, 2 passed, 36 deselected, 4 warnings in 22.69s ============

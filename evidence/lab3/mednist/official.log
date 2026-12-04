@@ -1,0 +1,174 @@
+$ monai-deploy run homework-mednist-x64-workstation-dgpu-linux-amd64:1.0 -i runs/maps/mednist/input.d4aTRA7L -o runs/maps/mednist/official --rm -l DEBUG
+[2026-12-04 14:27:59,495] [INFO] (runner) - Checking dependencies...
+[2026-12-04 14:27:59,495] [INFO] (runner) - --> Verifying if "docker" is installed...
+
+[2026-12-04 14:27:59,496] [INFO] (runner) - --> Verifying if "docker-buildx" is installed...
+
+[2026-12-04 14:27:59,496] [INFO] (runner) - --> Verifying if "homework-mednist-x64-workstation-dgpu-linux-amd64:1.0" is available...
+
+[2026-12-04 14:27:59,496] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker image inspect homework-mednist-x64-workstation-dgpu-linux-amd64:1.0
+[2026-12-04 14:27:59,581] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker image inspect homework-mednist-x64-workstation-dgpu-linux-amd64:1.0
+[2026-12-04 14:27:59,709] [INFO] (runner) - Reading HAP/MAP manifest...
+f7db7827873fc96a248c4191bd56dc91145b3c66b596824183ed8315df973508
+[2026-12-04 14:27:59,946] [DEBUG] (common) - 
+=============== Begin app.json ===============
+{
+    "apiVersion": "1.0.0",
+    "command": "[\"python3\", \"/opt/holoscan/app\"]",
+    "environment": {
+        "HOLOSCAN_APPLICATION": "/opt/holoscan/app",
+        "HOLOSCAN_INPUT_PATH": "input/",
+        "HOLOSCAN_OUTPUT_PATH": "output/",
+        "HOLOSCAN_WORKDIR": "/var/holoscan",
+        "HOLOSCAN_MODEL_PATH": "/opt/holoscan/models",
+        "HOLOSCAN_CONFIG_PATH": "/var/holoscan/app.yaml",
+        "HOLOSCAN_APP_MANIFEST_PATH": "/etc/holoscan/app.json",
+        "HOLOSCAN_PKG_MANIFEST_PATH": "/etc/holoscan/pkg.json",
+        "HOLOSCAN_DOCS_PATH": "/opt/holoscan/docs",
+        "HOLOSCAN_LOGS_PATH": "/var/holoscan/logs"
+    },
+    "input": {
+        "path": "input/",
+        "formats": [
+            "file"
+        ]
+    },
+    "liveness": null,
+    "output": {
+        "path": "output/",
+        "formats": [
+            "file"
+        ]
+    },
+    "readiness": null,
+    "sdk": "monai-deploy",
+    "sdkVersion": "3.5.0",
+    "timeout": 0,
+    "version": "1.0",
+    "workingDirectory": "/var/holoscan"
+}
+================ End app.json ================
+                 
+[2026-12-04 14:27:59,946] [DEBUG] (common) - 
+=============== Begin pkg.json ===============
+{
+    "apiVersion": "1.0.0",
+    "applicationRoot": "/opt/holoscan/app",
+    "modelRoot": "/opt/holoscan/models",
+    "models": {
+        "classifier": "/opt/holoscan/models/classifier"
+    },
+    "resources": {
+        "cpu": 1,
+        "gpu": 1,
+        "memory": "2Gi",
+        "gpuMemory": "1Gi"
+    },
+    "version": "1.0",
+    "platformConfig": "dgpu"
+}
+================ End pkg.json ================
+                 
+[2026-12-04 14:27:59,946] [INFO] (runner) - --> Verifying if "nvidia-ctk" is installed...
+
+[2026-12-04 14:27:59,993] [INFO] (runner) - --> Verifying "nvidia-ctk" version...
+
+[2026-12-04 14:28:00,046] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker network ls --no-trunc --quiet --filter 'name=^host$'
+[2026-12-04 14:28:00,080] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker network inspect 4369a879386aeca59b4791f891670916aff2ca3f002741f3bf47e73fe07297ec
+[2026-12-04 14:28:00,139] [DEBUG] (common) - Environment variables: {
+    "HOLOSCAN_APPLICATION": "/opt/holoscan/app",
+    "HOLOSCAN_APP_MANIFEST_PATH": "/etc/holoscan/app.json",
+    "HOLOSCAN_CONFIG_PATH": "/var/holoscan/app.yaml",
+    "HOLOSCAN_DOCS_PATH": "/opt/holoscan/docs",
+    "HOLOSCAN_ENABLE_HEALTH_CHECK": "true",
+    "HOLOSCAN_HOSTING_SERVICE": "HOLOSCAN_RUN",
+    "HOLOSCAN_INPUT_PATH": "/var/holoscan/input",
+    "HOLOSCAN_LOGS_PATH": "/var/holoscan/logs",
+    "HOLOSCAN_MODEL_PATH": "/opt/holoscan/models",
+    "HOLOSCAN_OUTPUT_PATH": "/var/holoscan/output",
+    "HOLOSCAN_PKG_MANIFEST_PATH": "/etc/holoscan/pkg.json",
+    "HOLOSCAN_WORKDIR": "/var/holoscan",
+    "NVIDIA_DRIVER_CAPABILITIES": "all",
+    "NVIDIA_VISIBLE_DEVICES": "0",
+    "UCX_CM_USE_ALL_DEVICES": "n",
+    "UCX_LOG_LEVEL": "DEBUG",
+    "VK_LOADER_DEBUG": "all"
+}
+[2026-12-04 14:28:00,139] [DEBUG] (common) - Volumes: [
+    [
+        "<repo>/runs/maps/mednist/input.d4aTRA7L",
+        "/var/holoscan/input"
+    ],
+    [
+        "<repo>/runs/maps/mednist/official",
+        "/var/holoscan/output"
+    ]
+]
+[2026-12-04 14:28:00,139] [DEBUG] (common) - Shared memory size: None
+[2026-12-04 14:28:00,143] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker image inspect homework-mednist-x64-workstation-dgpu-linux-amd64:1.0
+[2026-12-04 14:28:00,220] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker create --cap-add CAP_SYS_PTRACE --env NVIDIA_DRIVER_CAPABILITIES=all --env HOLOSCAN_HOSTING_SERVICE=HOLOSCAN_RUN --env UCX_CM_USE_ALL_DEVICES=n --env HOLOSCAN_ENABLE_HEALTH_CHECK=true --env UCX_LOG_LEVEL=DEBUG --env VK_LOADER_DEBUG=all --env NVIDIA_VISIBLE_DEVICES=0 --env HOLOSCAN_APPLICATION=/opt/holoscan/app --env HOLOSCAN_INPUT_PATH=/var/holoscan/input --env HOLOSCAN_OUTPUT_PATH=/var/holoscan/output --env HOLOSCAN_WORKDIR=/var/holoscan --env HOLOSCAN_MODEL_PATH=/opt/holoscan/models --env HOLOSCAN_CONFIG_PATH=/var/holoscan/app.yaml --env HOLOSCAN_APP_MANIFEST_PATH=/etc/holoscan/app.json --env HOLOSCAN_PKG_MANIFEST_PATH=/etc/holoscan/pkg.json --env HOLOSCAN_DOCS_PATH=/opt/holoscan/docs --env HOLOSCAN_LOGS_PATH=/var/holoscan/logs --group-add 44 --ipc host --network host --runtime nvidia --ulimit memlock=-1 --ulimit stack=67108864 --user 1000:1000 --volume <repo>/runs/maps/mednist/input.d4aTRA7L:/var/holoscan/input --volume <repo>/runs/maps/mednist/official:/var/holoscan/output --workdir /var/holoscan homework-mednist-x64-workstation-dgpu-linux-amd64:1.0
+[2026-12-04 14:28:00,308] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker container inspect 2240887536d325cc3f8278dff8f63c1beeb6d5d2e90826a24db9ae8dc22b9d6f
+[2026-12-04 14:28:00,355] [INFO] (common) - Launching container (2240887536d3) using image 'homework-mednist-x64-workstation-dgpu-linux-amd64:1.0'...
+    container name:      compassionate_tesla
+    host name:           docker-desktop
+    network:             host
+    user:                1000:1000
+    ulimits:             memlock=-1:-1, stack=67108864:67108864
+    cap_add:             CAP_SYS_PTRACE
+    ipc mode:            host
+    shared memory size:  67108864
+    devices:             
+    group_add:           44
+[2026-12-04 14:28:04,860] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker container inspect 2240887536d325cc3f8278dff8f63c1beeb6d5d2e90826a24db9ae8dc22b9d6f
+[2026-12-04 14:28:04,892] [INFO] (common) - Container 'compassionate_tesla'(2240887536d3) exited with code 0.
+[2026-12-04 14:28:04,892] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker container rm 2240887536d325cc3f8278dff8f63c1beeb6d5d2e90826a24db9ae8dc22b9d6f
+2026-12-04 06:28:00 [INFO] Launching application python3 /opt/holoscan/app ...
+
+/home/holoscan/.local/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+
+  import pkg_resources
+
+[info] [fragment.cpp:1186] Loading extensions from configs...
+
+[info] [gxf_executor.cpp:400] Creating context
+
+[2026-12-04 06:28:03,367] [INFO] (root) - Parsed args: Namespace(log_level=None, input=None, output=None, model=None, workdir=None, triton_server_netloc=None, argv=['/opt/holoscan/app'])
+
+[2026-12-04 06:28:03,370] [INFO] (root) - AppContext object: AppContext(input_path=/var/holoscan/input, output_path=/var/holoscan/output, model_path=/opt/holoscan/models, workdir=/var/holoscan), triton_server_netloc=
+
+Loaded classifier.zip (sha256:cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319) on cpu
+
+[info] [gxf_executor.cpp:2427] Activating Graph...
+
+[info] [gxf_executor.cpp:2607] Running Graph...
+
+[info] [gxf_executor.cpp:2609] Waiting for completion...
+
+[info] [greedy_scheduler.cpp:191] Scheduling 4 entities
+
+Wrote /var/holoscan/output/output.json
+
+[info] [greedy_scheduler.cpp:405] Scheduler stopped: Some entities are waiting for execution, but there are no periodic or async entities to get out of the deadlock.
+
+[info] [greedy_scheduler.cpp:435] Scheduler finished.
+
+[info] [gxf_executor.cpp:2616] Deactivating Graph...
+
+[info] [gxf_executor.cpp:2625] Graph execution finished.
+
+[info] [gxf_executor.cpp:435] Destroying context
+
+[1796365682.740928] [docker-desktop:38   :0]           debug.c:1157 UCX  DEBUG using signal stack 0x74ed18200000 size 141824
+
+[1796365682.740987] [docker-desktop:38   :0]             cpu.c:233  UCX  DEBUG CPU does not support invariant TSC, using fallback timer
+
+[1796365682.741021] [docker-desktop:38   :0]            init.c:120  UCX  DEBUG /home/holoscan/.local/lib/python3.12/site-packages/holoscan/lib/libucs.so.0 loaded at 0x74ecfd4a3000
+
+[1796365682.741039] [docker-desktop:38   :0]            init.c:122  UCX  DEBUG cmd line: python3 /opt/holoscan/app 
+
+[1796365682.741049] [docker-desktop:38   :0]          module.c:72   UCX  DEBUG ucs library path: /home/holoscan/.local/lib/python3.12/site-packages/holoscan/lib/libucs.so.0
+
+[1796365682.741052] [docker-desktop:38   :0]          module.c:304  UCX  DEBUG loading modules for ucs
+
+2026-12-04 06:28:04 [INFO] Application exited with 0.
+

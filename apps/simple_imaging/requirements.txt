@@ -1,0 +1,10 @@
+# pip 26.3 generated a launcher incompatible with Ubuntu 24.04 system pip.
+pip==25.3
+monai-deploy-app-sdk==3.5.0
+holoscan-cu12==3.10.0
+holoscan-cli==3.10.0
+scikit-image==0.25.2
+setuptools==80.9.0
+numpy==1.26.4
+scipy==1.17.0
+pillow==11.3.0

@@ -1,0 +1,15 @@
+# pip 26.3 generated a launcher incompatible with Ubuntu 24.04 system pip.
+pip==25.3
+monai-deploy-app-sdk==3.5.0
+holoscan-cu12==3.10.0
+holoscan-cli==3.10.0
+setuptools==80.9.0
+monai==1.5.1
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.8.0+cpu
+numpy==1.26.4
+pillow==11.3.0
+# MONAI discovers Deploy's operator namespace at import time.
+pydicom==3.0.1
+highdicom==0.26.1
+SimpleITK==2.5.2

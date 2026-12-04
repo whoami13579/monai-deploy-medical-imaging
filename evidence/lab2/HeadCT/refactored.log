@@ -1,0 +1,18 @@
+$ env HOLOSCAN_INPUT_PATH=.assets/samples/HeadCT/000000.jpeg HOLOSCAN_MODEL_PATH=.assets/classifier.zip HOLOSCAN_OUTPUT_PATH=runs/lab2/HeadCT/refactored MEDNIST_THRESHOLD=0.8 python apps/mednist
+<repo>/.assets/imaging-venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[info] [fragment.cpp:1186] Loading extensions from configs...
+[2026-12-04 14:11:43,110] [INFO] (root) - Parsed args: Namespace(log_level=None, input=None, output=None, model=None, workdir=None, triton_server_netloc=None, argv=['apps/mednist'])
+[2026-12-04 14:11:43,118] [INFO] (root) - AppContext object: AppContext(input_path=.assets/samples/HeadCT/000000.jpeg, output_path=runs/lab2/HeadCT/refactored, model_path=.assets/classifier.zip, workdir=), triton_server_netloc=
+Loaded classifier.zip (sha256:cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319) on cpu
+[info] [gxf_executor.cpp:400] Creating context
+[info] [gxf_executor.cpp:2427] Activating Graph...
+[info] [gxf_executor.cpp:2607] Running Graph...
+[info] [gxf_executor.cpp:2609] Waiting for completion...
+[info] [greedy_scheduler.cpp:191] Scheduling 4 entities
+Wrote runs/lab2/HeadCT/refactored/output.json
+[info] [greedy_scheduler.cpp:405] Scheduler stopped: Some entities are waiting for execution, but there are no periodic or async entities to get out of the deadlock.
+[info] [greedy_scheduler.cpp:435] Scheduler finished.
+[info] [gxf_executor.cpp:2616] Deactivating Graph...
+[info] [gxf_executor.cpp:2625] Graph execution finished.
+[info] [gxf_executor.cpp:435] Destroying context

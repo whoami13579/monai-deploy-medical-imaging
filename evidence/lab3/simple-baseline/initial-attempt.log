@@ -1,0 +1,336 @@
+$ monai-deploy package runs/maps/baseline-source -c runs/maps/baseline-source/app.yaml -t homework-simple-baseline:1.0 --platform x86_64 -l DEBUG
+[2026-12-04 14:04:17,406] [INFO] (common) - Downloading CLI manifest file from https://raw.githubusercontent.com/nvidia-holoscan/holoscan-cli/refs/heads/main/releases/3.10.0/artifacts.json...
+[2026-12-04 14:04:17,867] [DEBUG] (common) - Validating CLI manifest file...
+[2026-12-04 14:04:17,868] [INFO] (packager.parameters) - Application: <home>/code/monai-deploy-medical-imaging/runs/maps/baseline-source
+[2026-12-04 14:04:17,868] [INFO] (packager.parameters) - Detected application type: Python Module
+[2026-12-04 14:04:17,868] [INFO] (packager) - Reading application configuration from <home>/code/monai-deploy-medical-imaging/runs/maps/baseline-source/app.yaml...
+[2026-12-04 14:04:17,870] [INFO] (packager) - Generating app.json...
+[2026-12-04 14:04:17,870] [INFO] (packager) - Generating pkg.json...
+[2026-12-04 14:04:17,899] [DEBUG] (common) - 
+=============== Begin app.json ===============
+{
+    "apiVersion": "1.0.0",
+    "command": "[\"python3\", \"/opt/holoscan/app\"]",
+    "environment": {
+        "HOLOSCAN_APPLICATION": "/opt/holoscan/app",
+        "HOLOSCAN_INPUT_PATH": "input/",
+        "HOLOSCAN_OUTPUT_PATH": "output/",
+        "HOLOSCAN_WORKDIR": "/var/holoscan",
+        "HOLOSCAN_MODEL_PATH": "/opt/holoscan/models",
+        "HOLOSCAN_CONFIG_PATH": "/var/holoscan/app.yaml",
+        "HOLOSCAN_APP_MANIFEST_PATH": "/etc/holoscan/app.json",
+        "HOLOSCAN_PKG_MANIFEST_PATH": "/etc/holoscan/pkg.json",
+        "HOLOSCAN_DOCS_PATH": "/opt/holoscan/docs",
+        "HOLOSCAN_LOGS_PATH": "/var/holoscan/logs"
+    },
+    "input": {
+        "path": "input/",
+        "formats": null
+    },
+    "liveness": null,
+    "output": {
+        "path": "output/",
+        "formats": null
+    },
+    "readiness": null,
+    "sdk": "monai-deploy",
+    "sdkVersion": "3.5.0",
+    "timeout": 0,
+    "version": 1.0,
+    "workingDirectory": "/var/holoscan"
+}
+================ End app.json ================
+                 
+[2026-12-04 14:04:17,900] [DEBUG] (common) - 
+=============== Begin pkg.json ===============
+{
+    "apiVersion": "1.0.0",
+    "applicationRoot": "/opt/holoscan/app",
+    "modelRoot": "/opt/holoscan/models",
+    "models": {},
+    "resources": {
+        "cpu": 1,
+        "gpu": 1,
+        "memory": "1Gi",
+        "gpuMemory": "1Gi"
+    },
+    "version": 1.0,
+    "platformConfig": "dgpu"
+}
+================ End pkg.json ================
+                 
+[2026-12-04 14:04:17,901] [DEBUG] (packager.builder) - ================ Begin requirements.txt ================
+[2026-12-04 14:04:17,901] [DEBUG] (packager.builder) -   monai-deploy-app-sdk==3.5.0
+[2026-12-04 14:04:17,901] [DEBUG] (packager.builder) -   holoscan-cu12==3.10.0
+[2026-12-04 14:04:17,901] [DEBUG] (packager.builder) -   holoscan-cli==3.10.0
+[2026-12-04 14:04:17,902] [DEBUG] (packager.builder) -   scikit-image==0.25.2
+[2026-12-04 14:04:17,902] [DEBUG] (packager.builder) -   setuptools==80.9.0
+[2026-12-04 14:04:17,902] [DEBUG] (packager.builder) -   numpy==1.26.4
+[2026-12-04 14:04:17,902] [DEBUG] (packager.builder) -   scipy==1.17.0
+[2026-12-04 14:04:17,902] [DEBUG] (packager.builder) -   pillow==11.3.0
+[2026-12-04 14:04:17,902] [DEBUG] (packager.builder) -   
+[2026-12-04 14:04:17,902] [DEBUG] (packager.builder) - ================ End requirements.txt ==================
+[2026-12-04 14:04:17,903] [DEBUG] (packager.builder) - 
+========== Begin Build Parameters ==========
+{'add_hosts': None,
+ 'additional_lib_paths': '',
+ 'app_config_file_path': PosixPath('<home>/code/monai-deploy-medical-imaging/runs/maps/baseline-source/app.yaml'),
+ 'app_dir': PosixPath('/opt/holoscan/app'),
+ 'app_json': '/etc/holoscan/app.json',
+ 'application': PosixPath('<home>/code/monai-deploy-medical-imaging/runs/maps/baseline-source'),
+ 'application_directory': PosixPath('<home>/code/monai-deploy-medical-imaging/runs/maps/baseline-source'),
+ 'application_type': 'PythonModule',
+ 'build_cache': PosixPath('<home>/.holoscan_build_cache'),
+ 'cmake_args': '',
+ 'command': '["python3", "/opt/holoscan/app"]',
+ 'command_filename': 'baseline-source',
+ 'config_file_path': PosixPath('/var/holoscan/app.yaml'),
+ 'docs_dir': PosixPath('/opt/holoscan/docs'),
+ 'full_input_path': PosixPath('/var/holoscan/input'),
+ 'full_output_path': PosixPath('/var/holoscan/output'),
+ 'gid': 1000,
+ 'holoscan_sdk_version': '3.10.0',
+ 'includes': [],
+ 'input_data': None,
+ 'input_dir': 'input/',
+ 'lib_dir': PosixPath('/opt/holoscan/lib'),
+ 'logs_dir': PosixPath('/var/holoscan/logs'),
+ 'models_dir': PosixPath('/opt/holoscan/models'),
+ 'monai_deploy_app_sdk_version': '3.5.0',
+ 'no_cache': False,
+ 'output_dir': 'output/',
+ 'pip_packages': None,
+ 'pkg_json': '/etc/holoscan/pkg.json',
+ 'requirements_file_path': PosixPath('<home>/code/monai-deploy-medical-imaging/runs/maps/baseline-source/requirements.txt'),
+ 'sdk': <SdkType.MonaiDeploy: 'monai-deploy'>,
+ 'sdk_type': 'monai-deploy',
+ 'tarball_output': None,
+ 'timeout': 0,
+ 'title': 'MONAI Deploy App Package - Simple Imaging App',
+ 'uid': 1000,
+ 'username': 'holoscan',
+ 'version': 1.0,
+ 'working_dir': PosixPath('/var/holoscan')}
+=========== End Build Parameters ===========
+
+[2026-12-04 14:04:17,903] [DEBUG] (packager.builder) - 
+========== Begin Platform Parameters ==========
+{'base_image': 'nvcr.io/nvidia/cuda:13.0.0-runtime-ubuntu24.04',
+ 'build_image': None,
+ 'cuda_deb_arch': 'x86_64',
+ 'cuda_version': 13,
+ 'custom_base_image': False,
+ 'custom_holoscan_sdk': False,
+ 'custom_monai_deploy_sdk': False,
+ 'gpu_type': 'dgpu',
+ 'holoscan_deb_arch': 'amd64',
+ 'holoscan_sdk_file': '3.10.0',
+ 'holoscan_sdk_filename': '3.10.0',
+ 'monai_deploy_sdk_file': None,
+ 'monai_deploy_sdk_filename': None,
+ 'tag': 'homework-simple-baseline:1.0',
+ 'target_arch': 'x86_64'}
+=========== End Platform Parameters ===========
+
+[2026-12-04 14:04:17,918] [DEBUG] (packager.builder) - 
+========== Begin Dockerfile ==========
+# SPDX-FileCopyrightText: Copyright (c) 2023-2025 NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+# http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+ARG GPU_TYPE=dgpu
+ARG LIBTORCH_VERSION_ARM64="2.9.0.dev20250828+cu130"
+ARG LIBTORCH_VERSION_AMD64="2.9.0.dev20250829+cu130"
+ARG LIBTORCH_VISION_VERSION="0.24.0.dev20250829"
+
+
+
+
+FROM nvcr.io/nvidia/cuda:13.0.0-runtime-ubuntu24.04 AS base
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --no-install-suggests \
+        curl \
+        jq \
+    && rm -rf /var/lib/apt/lists/*
+
+
+FROM base AS release
+ENV DEBIAN_FRONTEND=noninteractive
+ENV TERM=xterm-256color
+
+ARG GPU_TYPE
+ARG UNAME
+ARG UID
+ARG GID
+ARG LIBTORCH_VERSION_ARM64
+ARG LIBTORCH_VERSION_AMD64
+ARG LIBTORCH_VISION_VERSION
+
+RUN mkdir -p /etc/holoscan/ \
+        && mkdir -p /opt/holoscan/ \
+        && mkdir -p /var/holoscan \
+        && mkdir -p /opt/holoscan/app \
+        && mkdir -p /var/holoscan/input \
+        && mkdir -p /var/holoscan/output
+
+LABEL base="nvcr.io/nvidia/cuda:13.0.0-runtime-ubuntu24.04"
+LABEL tag="homework-simple-baseline:1.0"
+LABEL org.opencontainers.image.title="MONAI Deploy App Package - Simple Imaging App"
+LABEL org.opencontainers.image.version="1.0"
+LABEL org.nvidia.holoscan="3.10.0"
+
+LABEL org.monai.deploy.app-sdk="3.5.0"
+
+ENV HOLOSCAN_INPUT_PATH=/var/holoscan/input
+ENV HOLOSCAN_OUTPUT_PATH=/var/holoscan/output
+ENV HOLOSCAN_WORKDIR=/var/holoscan
+ENV HOLOSCAN_APPLICATION=/opt/holoscan/app
+ENV HOLOSCAN_TIMEOUT=0
+ENV HOLOSCAN_MODEL_PATH=/opt/holoscan/models
+ENV HOLOSCAN_DOCS_PATH=/opt/holoscan/docs
+ENV HOLOSCAN_CONFIG_PATH=/var/holoscan/app.yaml
+ENV HOLOSCAN_APP_MANIFEST_PATH=/etc/holoscan/app.json
+ENV HOLOSCAN_PKG_MANIFEST_PATH=/etc/holoscan/pkg.json
+ENV HOLOSCAN_LOGS_PATH=/var/holoscan/logs
+ENV HOLOSCAN_VERSION=3.10.0
+
+# Update NV GPG repo key
+# https://developer.nvidia.com/blog/updating-the-cuda-linux-gpg-repository-key/
+RUN rm -f /etc/apt/sources.list.d/cuda*.list \
+    && curl -OL https://developer.download.nvidia.com/compute/cuda/repos/ubuntu2404/x86_64/cuda-keyring_1.1-1_all.deb \
+    && dpkg -i cuda-keyring_1.1-1_all.deb \
+    && rm -f cuda-keyring_1.1-1_all.deb \
+    && apt-get update
+
+
+
+
+
+
+
+
+# If torch is installed, we can skip installing Python
+ENV PYTHON_VERSION=3.12.3-*
+ENV PYTHON_PIP_VERSION=24.0+dfsg-*
+
+RUN apt update \
+    && apt-get install -y --no-install-recommends --no-install-suggests \
+        python3-minimal=${PYTHON_VERSION} \
+        libpython3-stdlib=${PYTHON_VERSION} \
+        python3=${PYTHON_VERSION} \
+        python3-venv=${PYTHON_VERSION} \
+        python3-pip=${PYTHON_PIP_VERSION} \
+    && rm -rf /var/lib/apt/lists/*
+
+
+
+
+
+
+RUN if id "ubuntu" >/dev/null 2>&1; then touch /var/mail/ubuntu && chown ubuntu /var/mail/ubuntu && userdel -r ubuntu; fi
+RUN groupadd -f -g $GID $UNAME
+RUN useradd -rm -d /home/$UNAME -s /bin/bash -g $GID -G sudo -u $UID $UNAME
+RUN chown -R holoscan /var/holoscan && \
+    chown -R holoscan /var/holoscan/input && \
+    chown -R holoscan /var/holoscan/output
+
+# Set the working directory
+WORKDIR /var/holoscan
+
+# Copy HAP/MAP tool script
+COPY ./tools /var/holoscan/tools
+RUN chmod +x /var/holoscan/tools
+
+# Remove EXTERNALLY-MANAGED directory
+RUN rm -rf /usr/lib/python3.12/EXTERNALLY-MANAGED
+
+# Set the working directory
+WORKDIR /var/holoscan
+
+USER $UNAME
+
+ENV PATH=/home/${UNAME}/.local/bin:/opt/nvidia/holoscan/bin:$PATH
+ENV LD_LIBRARY_PATH=$LD_LIBRARY_PATH:/home/${UNAME}/.local/lib/python3.12/site-packages/holoscan/lib
+
+COPY ./pip/requirements.txt /tmp/requirements.txt
+
+RUN pip install --upgrade pip
+RUN pip install --no-cache-dir --user -r /tmp/requirements.txt
+
+
+# Install MONAI Deploy App SDK
+
+# Install MONAI Deploy from PyPI org
+RUN pip install monai-deploy-app-sdk==3.5.0
+
+
+
+
+COPY ./map/app.json /etc/holoscan/app.json
+COPY ./app.config /var/holoscan/app.yaml
+COPY ./map/pkg.json /etc/holoscan/pkg.json
+
+COPY ./app /opt/holoscan/app
+
+
+
+ENTRYPOINT ["/var/holoscan/tools"]
+=========== End Dockerfile ===========
+
+[2026-12-04 14:04:17,918] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker buildx ls --format '{{json . }}'
+[2026-12-04 14:04:18,157] [INFO] (common) - Creating Docker BuildKit builder `holoscan_app_builder` using `docker-container`
+[2026-12-04 14:04:18,157] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker buildx create --driver docker-container --driver-opt network=host --name holoscan_app_builder
+[2026-12-04 14:04:18,293] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker buildx ls --format '{{json . }}'
+[2026-12-04 14:04:18,525] [DEBUG] (packager.builder) - Building Holoscan Application Package: tag=homework-simple-baseline-x64-workstation-dgpu-linux-amd64:1.0
+[2026-12-04 14:04:18,525] [INFO] (packager.builder) - 
+===============================================================================
+Building image for:                 x64-workstation
+    Architecture:                   linux/amd64
+    Base Image:                     nvcr.io/nvidia/cuda:13.0.0-runtime-ubuntu24.04
+    Build Image:                    N/A
+    CUDA Version:                   13
+    Cache:                          Enabled
+    Configuration:                  dgpu
+    Holoscan SDK Package:           3.10.0
+    MONAI Deploy App SDK Package:   N/A
+    gRPC Health Probe:              N/A
+    SDK Version:                    3.10.0
+    SDK:                            monai-deploy
+    Tag:                            homework-simple-baseline-x64-workstation-dgpu-linux-amd64:1.0
+    Included features/dependencies: N/A
+    
+[2026-12-04 14:04:18,525] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker buildx inspect holoscan_app_builder
+[2026-12-04 14:04:18,630] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker buildx ls --format '{{json . }}'
+[2026-12-04 14:04:18,848] [DEBUG] (python_on_whales.utils) - Running command: /usr/bin/docker buildx build --progress plain --build-arg UID=1000 --build-arg GID=1000 --build-arg UNAME=holoscan --build-arg GPU_TYPE=dgpu --builder holoscan_app_builder --pull --load --file /tmp/holoscan_tmpmhurkn4c/Dockerfile --cache-from type=local,src=<home>/.holoscan_build_cache --cache-from type=registry,ref=nvcr.io/nvidia/cuda:13.0.0-runtime-ubuntu24.04 --cache-to type=local,dest=<home>/.holoscan_build_cache --platform linux/amd64 --tag homework-simple-baseline-x64-workstation-dgpu-linux-amd64:1.0 /tmp/holoscan_tmpmhurkn4c
+#0 building with "holoscan_app_builder" instance using docker-container driver
+
+#1 [internal] booting buildkit
+#1 pulling image moby/buildkit:buildx-stable-1
+#1 pulling image moby/buildkit:buildx-stable-1 5.0s done
+#1 ERROR: failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://production.cloudfront.docker.com/registry-v2/docker/registry/v2/blobs/sha256/d0/d0ff8587a88d8adf2744704927bc567a23f4e8a1f4e732b579d673623a8a0fb2/data?[redacted]": dialing production.cloudfront.docker.com:443 container via direct connection because Docker Desktop has no HTTPS proxy: connecting to production.cloudfront.docker.com:443: dial tcp: lookup production.cloudfront.docker.com: getaddrinfow: This is usually a temporary error during hostname resolution and means that the local server did not receive a response from an authoritative server.
+------
+ > [internal] booting buildkit:
+------
+ERROR: failed to build: failed to copy: httpReadSeeker: failed open: failed to do request: Get "https://production.cloudfront.docker.com/registry-v2/docker/registry/v2/blobs/sha256/d0/d0ff8587a88d8adf2744704927bc567a23f4e8a1f4e732b579d673623a8a0fb2/data?[redacted]": dialing production.cloudfront.docker.com:443 container via direct connection because Docker Desktop has no HTTPS proxy: connecting to production.cloudfront.docker.com:443: dial tcp: lookup production.cloudfront.docker.com: getaddrinfow: This is usually a temporary error during hostname resolution and means that the local server did not receive a response from an authoritative server.
+[2026-12-04 14:04:23,996] [INFO] (packager) - Build Summary:
+The command executed was `/usr/bin/docker buildx build --progress plain --build-arg UID=1000 --build-arg GID=1000 --build-arg UNAME=holoscan --build-arg GPU_TYPE=dgpu --builder holoscan_app_builder --pull --load --file /tmp/holoscan_tmpmhurkn4c/Dockerfile --cache-from type=local,src=<home>/.holoscan_build_cache --cache-from type=registry,ref=nvcr.io/nvidia/cuda:13.0.0-runtime-ubuntu24.04 --cache-to type=local,dest=<home>/.holoscan_build_cache --platform linux/amd64 --tag homework-simple-baseline-x64-workstation-dgpu-linux-amd64:1.0 /tmp/holoscan_tmpmhurkn4c`.
+It returned with code 1
+The content of stdout is ''
+The content of stderr can be found above the stacktrace (it wasn't captured).
+
+Platform: x64-workstation/dgpu
+    Status: Failure
+    Error:  Error building image: see Docker output for additional details.
+    

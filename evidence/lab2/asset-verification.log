@@ -1,0 +1,12 @@
+$ sha256sum -c scripts/archives.sha256 scripts/assets.sha256
+.assets/mednist_classifier_data.zip: OK
+.assets/MedNIST.tar.gz: OK
+.assets/classifier.zip: OK
+.assets/input/AbdomenCT_007000.jpeg: OK
+.assets/samples/AbdomenCT/000000.jpeg: OK
+.assets/samples/BreastMRI/000000.jpeg: OK
+.assets/samples/CXR/000000.jpeg: OK
+.assets/samples/ChestCT/000000.jpeg: OK
+.assets/samples/Hand/000000.jpeg: OK
+.assets/samples/HeadCT/000000.jpeg: OK
+upstream/simple_imaging_app/input/brain_mr_input.jpg: OK

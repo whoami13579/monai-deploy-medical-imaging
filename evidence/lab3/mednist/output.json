@@ -1,0 +1,8 @@
+{
+  "image": "AbdomenCT_007000.jpeg",
+  "prediction": "AbdomenCT",
+  "confidence": 0.19369417428970337,
+  "model_version": "sha256:cf96d5f9fe661c7326cbdb8d764a730476a59ab7cb31b2a252f922546c6e5319",
+  "inference_time_ms": 383.181399,
+  "review_required": true
+}

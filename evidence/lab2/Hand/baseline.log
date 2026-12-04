@@ -1,0 +1,21 @@
+$ env HOLOSCAN_INPUT_PATH=.assets/samples/Hand/000000.jpeg HOLOSCAN_MODEL_PATH=.assets/classifier.zip HOLOSCAN_OUTPUT_PATH=runs/lab2/Hand/baseline MEDNIST_THRESHOLD=0.8 python upstream/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py
+<repo>/.assets/imaging-venv/lib/python3.12/site-packages/monai/deploy/utils/importutil.py:20: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+[info] [fragment.cpp:1186] Loading extensions from configs...
+[2026-12-04 14:11:20,220] [INFO] (root) - Parsed args: Namespace(log_level=None, input=None, output=None, model=None, workdir=None, triton_server_netloc=None, argv=['upstream/mednist_classifier_monaideploy/mednist_classifier_monaideploy.py'])
+[2026-12-04 14:11:20,224] [INFO] (root) - AppContext object: AppContext(input_path=.assets/samples/Hand/000000.jpeg, output_path=runs/lab2/Hand/baseline, model_path=.assets/classifier.zip, workdir=), triton_server_netloc=
+[info] [gxf_executor.cpp:400] Creating context
+[info] [gxf_executor.cpp:2427] Activating Graph...
+[info] [gxf_executor.cpp:2607] Running Graph...
+[info] [gxf_executor.cpp:2609] Waiting for completion...
+[info] [greedy_scheduler.cpp:191] Scheduling 3 entities
+<repo>/.assets/imaging-venv/lib/python3.12/site-packages/monai/data/meta_tensor.py:117: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:203.)
+  return torch.as_tensor(x, *args, **_kwargs).as_subclass(cls)
+[2026-12-04 14:11:21,585] [INFO] (root) - Finished writing DICOM instance to file runs/lab2/Hand/baseline/1.2.826.0.1.3680043.8.498.83516507282258509549541666636737254844.dcm
+[2026-12-04 14:11:21,586] [INFO] (monai.deploy.operators.dicom_text_sr_writer_operator.DICOMTextSRWriterOperator) - DICOM SOP instance saved in runs/lab2/Hand/baseline/1.2.826.0.1.3680043.8.498.83516507282258509549541666636737254844.dcm
+[info] [greedy_scheduler.cpp:405] Scheduler stopped: Some entities are waiting for execution, but there are no periodic or async entities to get out of the deadlock.
+[info] [greedy_scheduler.cpp:435] Scheduler finished.
+[info] [gxf_executor.cpp:2616] Deactivating Graph...
+[info] [gxf_executor.cpp:2625] Graph execution finished.
+[info] [gxf_executor.cpp:435] Destroying context
+AbdomenCT

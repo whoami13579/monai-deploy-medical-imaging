@@ -1,0 +1,11 @@
+IMAGE                                                           ID             DISK USAGE   CONTENT SIZE   EXTRA
+homework-mednist-x64-workstation-dgpu-linux-amd64:1.0           a2c0f84a4ef3       8.28GB         2.79GB        
+homework-simple-baseline-x64-workstation-dgpu-linux-amd64:1.0   e8499923af9f       6.98GB         2.54GB   U    
+homework-simple-modified-x64-workstation-dgpu-linux-amd64:1.0   2cf9c16912b4       6.98GB         2.54GB   U    
+buildx_buildkit_holoscan_app_builder0 moby/buildkit:buildx-stable-1 Up 22 minutes
+goofy_saha homework-simple-modified-x64-workstation-dgpu-linux-amd64:1.0 Exited (0) 5 minutes ago
+nervous_bardeen homework-simple-modified-x64-workstation-dgpu-linux-amd64:1.0 Exited (0) 7 minutes ago
+elegant_spence homework-simple-modified-x64-workstation-dgpu-linux-amd64:1.0 Exited (0) 9 minutes ago
+fervent_galileo homework-simple-baseline-x64-workstation-dgpu-linux-amd64:1.0 Exited (0) 5 minutes ago
+nice_franklin homework-simple-baseline-x64-workstation-dgpu-linux-amd64:1.0 Exited (0) 7 minutes ago
+eloquent_goldberg homework-simple-baseline-x64-workstation-dgpu-linux-amd64:1.0 Exited (0) 9 minutes ago
