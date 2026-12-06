@@ -1,5 +1,0 @@
-github.com
-  ✓ Logged in to github.com account whoami13579 (/home/chu/.config/gh/hosts.yml)
-  - Active account: true
-  - Git operations protocol: https
-  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="421" viewBox="0 0 800 421" role="img" aria-labelledby="title description">
+  <title id="title">Simple Imaging pipelines</title>
+  <desc id="description">Original: input, Sobel, Median, Gaussian, PNG. Modified: Sobel and Gaussian are unchanged, Median uses 5×5×1, and IntensityClipping adds limits of 0.0 and 0.12. Every inter-operator connection maps out1 to in1.</desc>
+  <g font-family="Arial, Liberation Sans, sans-serif">
+    <rect x="1" y="1" width="389" height="388" rx="6" fill="#ffffff" stroke="#b9cbd8" stroke-width="1.2"/>
+    <rect x="410" y="1" width="389" height="388" rx="6" fill="#ffffff" stroke="#b9cbd8" stroke-width="1.2"/>
+    <text x="22" y="29" fill="#265776" font-size="19" font-weight="700" text-anchor="start">Original pipeline</text>
+    <rect x="22" y="43" width="228" height="30" rx="6" fill="#f4f7fa" stroke="#b9cbd8" stroke-width="1.2"/>
+    <text x="136.0" y="63.0" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">Input image</text>
+    <rect x="22" y="92" width="228" height="36" rx="6" fill="#eaf3f8" stroke="#83a9c1" stroke-width="1.2"/>
+    <text x="136.0" y="115.0" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">SobelOperator</text>
+    <rect x="22" y="147" width="228" height="46" rx="6" fill="#eaf3f8" stroke="#83a9c1" stroke-width="1.2"/>
+    <text x="136.0" y="168.0" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">MedianOperator</text>
+    <text x="136.0" y="185.0" fill="#172d43" font-size="13.5" font-weight="400" text-anchor="middle">Upstream default footprint</text>
+    <rect x="22" y="277" width="228" height="36" rx="6" fill="#eaf3f8" stroke="#83a9c1" stroke-width="1.2"/>
+    <text x="136.0" y="300.0" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">GaussianOperator</text>
+    <rect x="22" y="333" width="228" height="34" rx="6" fill="#f4f7fa" stroke="#b9cbd8" stroke-width="1.2"/>
+    <text x="136.0" y="355.0" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">final_output.png</text>
+    <path d="M136 73 V85 M132 84 L136 89 L140 84" fill="none" stroke="#265776" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="147" y="86.5" fill="#435d73" font-size="13.5" font-weight="400" text-anchor="start">file read</text>
+    <path d="M136 128 V140 M132 139 L136 144 L140 139" fill="none" stroke="#265776" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="147" y="141.5" fill="#435d73" font-size="13.5" font-weight="400" text-anchor="start">out1 → in1</text>
+    <path d="M136 193 V270 M132 269 L136 274 L140 269" fill="none" stroke="#265776" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="147" y="239.0" fill="#435d73" font-size="13.5" font-weight="400" text-anchor="start">out1 → in1</text>
+    <path d="M136 313 V326 M132 325 L136 330 L140 325" fill="none" stroke="#265776" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="147" y="327.0" fill="#435d73" font-size="13.5" font-weight="400" text-anchor="start">file write</text>
+    <text x="263" y="301" fill="#435d73" font-size="13.5" font-weight="400" text-anchor="start">Optional out1</text>
+    <text x="431" y="29" fill="#265776" font-size="19" font-weight="700" text-anchor="start">Modified pipeline</text>
+    <rect x="431" y="43" width="228" height="30" rx="6" fill="#f4f7fa" stroke="#b9cbd8" stroke-width="1.2"/>
+    <text x="545.0" y="63.0" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">Input image</text>
+    <rect x="431" y="92" width="228" height="36" rx="6" fill="#eaf3f8" stroke="#83a9c1" stroke-width="1.2"/>
+    <text x="545.0" y="115.0" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">SobelOperator</text>
+    <rect x="431" y="147" width="228" height="46" rx="6" fill="#fff4dd" stroke="#bc8e36" stroke-width="1.2"/>
+    <text x="545.0" y="168.0" fill="#604008" font-size="16" font-weight="700" text-anchor="middle">MedianOperator</text>
+    <text x="545.0" y="185.0" fill="#604008" font-size="13.5" font-weight="400" text-anchor="middle">Modified · 5×5×1</text>
+    <rect x="431" y="212" width="228" height="46" rx="6" fill="#e8f5ee" stroke="#68a58a" stroke-width="1.2"/>
+    <text x="545.0" y="233.0" fill="#184936" font-size="14.5" font-weight="700" text-anchor="middle">IntensityClippingOperator</text>
+    <text x="545.0" y="250.0" fill="#184936" font-size="13.5" font-weight="400" text-anchor="middle">Added · 0.0–0.12</text>
+    <rect x="431" y="277" width="228" height="36" rx="6" fill="#eaf3f8" stroke="#83a9c1" stroke-width="1.2"/>
+    <text x="545.0" y="300.0" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">GaussianOperator</text>
+    <rect x="431" y="333" width="228" height="34" rx="6" fill="#f4f7fa" stroke="#b9cbd8" stroke-width="1.2"/>
+    <text x="545.0" y="355.0" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">final_output.png</text>
+    <path d="M545 73 V85 M541 84 L545 89 L549 84" fill="none" stroke="#265776" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="556" y="86.5" fill="#435d73" font-size="13.5" font-weight="400" text-anchor="start">file read</text>
+    <path d="M545 128 V140 M541 139 L545 144 L549 139" fill="none" stroke="#265776" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="556" y="141.5" fill="#435d73" font-size="13.5" font-weight="400" text-anchor="start">out1 → in1</text>
+    <path d="M545 193 V205 M541 204 L545 209 L549 204" fill="none" stroke="#265776" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="556" y="206.5" fill="#435d73" font-size="13.5" font-weight="400" text-anchor="start">out1 → in1</text>
+    <path d="M545 258 V270 M541 269 L545 274 L549 269" fill="none" stroke="#265776" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="556" y="271.5" fill="#435d73" font-size="13.5" font-weight="400" text-anchor="start">out1 → in1</text>
+    <path d="M545 313 V326 M541 325 L545 330 L549 325" fill="none" stroke="#265776" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="556" y="327.0" fill="#435d73" font-size="13.5" font-weight="400" text-anchor="start">file write</text>
+    <text x="672" y="301" fill="#435d73" font-size="13.5" font-weight="400" text-anchor="start">Optional out1</text>
+    <text x="22" y="413" fill="#435d73" font-size="14" font-weight="400" text-anchor="start">Blue operators retain the upstream implementation in the modified pipeline.</text>
+  </g>
+</svg>
