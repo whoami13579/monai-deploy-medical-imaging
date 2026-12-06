@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="338" viewBox="0 0 800 338" role="img" aria-labelledby="title description">
+  <title id="title">MedNIST refactored application</title>
+  <desc id="description">The Loader reads an image file. The four Operators are connected through image, prediction and result ports. The ResultWriter writes structured JSON to the file system.</desc>
+  <g font-family="Arial, Liberation Sans, sans-serif">
+    <rect x="1" y="1" width="798" height="335" rx="6" fill="#ffffff" stroke="#b9cbd8" stroke-width="1.2"/>
+    <rect x="36" y="16" width="282" height="30" rx="6" fill="#f4f7fa" stroke="#b9cbd8" stroke-width="1.2"/>
+    <text x="177.0" y="36.0" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">Input image</text>
+    <rect x="36" y="72" width="282" height="30" rx="6" fill="#eaf3f8" stroke="#83a9c1" stroke-width="1.2"/>
+    <text x="177.0" y="92.0" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">LoaderOperator</text>
+    <rect x="36" y="128" width="282" height="30" rx="6" fill="#eaf3f8" stroke="#83a9c1" stroke-width="1.2"/>
+    <text x="177.0" y="148.0" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">InferenceOperator</text>
+    <rect x="36" y="184" width="282" height="30" rx="6" fill="#eaf3f8" stroke="#83a9c1" stroke-width="1.2"/>
+    <text x="177.0" y="204.0" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">ConfidenceCheckOperator</text>
+    <rect x="36" y="240" width="282" height="30" rx="6" fill="#eaf3f8" stroke="#83a9c1" stroke-width="1.2"/>
+    <text x="177.0" y="260.0" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">ResultWriterOperator</text>
+    <rect x="36" y="296" width="282" height="30" rx="6" fill="#f4f7fa" stroke="#b9cbd8" stroke-width="1.2"/>
+    <text x="177.0" y="316.0" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">output.json</text>
+    <path d="M177 46 V65 M173 64 L177 69 L181 64" fill="none" stroke="#265776" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="348" y="57" fill="#265776" font-size="15.5" font-weight="700" text-anchor="start">File read</text>
+    <text x="348" y="75" fill="#435d73" font-size="14.5" font-weight="400" text-anchor="start">Single 64×64 JPEG or PNG</text>
+    <path d="M177 102 V121 M173 120 L177 125 L181 120" fill="none" stroke="#265776" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="348" y="113" fill="#265776" font-size="15.5" font-weight="700" text-anchor="start">image → image</text>
+    <text x="348" y="131" fill="#435d73" font-size="14.5" font-weight="400" text-anchor="start">SDK Image · uint8 grayscale with filename</text>
+    <path d="M177 158 V177 M173 176 L177 181 L181 176" fill="none" stroke="#265776" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="348" y="169" fill="#265776" font-size="15.5" font-weight="700" text-anchor="start">prediction → prediction</text>
+    <text x="348" y="187" fill="#435d73" font-size="14.5" font-weight="400" text-anchor="start">Class, confidence, model hash, filename, forward time</text>
+    <path d="M177 214 V233 M173 232 L177 237 L181 232" fill="none" stroke="#265776" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="348" y="225" fill="#265776" font-size="15.5" font-weight="700" text-anchor="start">result → result</text>
+    <text x="348" y="243" fill="#435d73" font-size="14.5" font-weight="400" text-anchor="start">Prediction fields with boolean review flag</text>
+    <path d="M177 270 V289 M173 288 L177 293 L181 288" fill="none" stroke="#265776" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="348" y="281" fill="#265776" font-size="15.5" font-weight="700" text-anchor="start">File write</text>
+    <text x="348" y="299" fill="#435d73" font-size="14.5" font-weight="400" text-anchor="start">Validated, structured JSON · six fields</text>
+  </g>
+</svg>

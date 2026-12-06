@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="191" viewBox="0 0 800 191" role="img" aria-labelledby="title description">
+  <title id="title">Local MAP packaging and execution</title>
+  <desc id="description">Application source, dependencies, YAML and the MedNIST model enter the MONAI Deploy Packager to create a local MAP Docker image. The Runner executes it in WSL2 and Docker Desktop and produces PNG or JSON files.</desc>
+  <g font-family="Arial, Liberation Sans, sans-serif">
+    <rect x="1" y="1" width="798" height="189" rx="6" fill="#ffffff" stroke="#b9cbd8" stroke-width="1.2"/>
+    <text x="23" y="27" fill="#265776" font-size="18" font-weight="700" text-anchor="start">Local WSL2 and Docker Desktop</text>
+    <rect x="21" y="40" width="177" height="47" rx="6" fill="#f4f7fa" stroke="#b9cbd8" stroke-width="1.2"/>
+    <text x="109.5" y="61.5" fill="#172d43" font-size="14.5" font-weight="700" text-anchor="middle">Application source</text>
+    <text x="109.5" y="78.5" fill="#172d43" font-size="13.5" font-weight="400" text-anchor="middle">Python / Operators</text>
+    <rect x="215" y="40" width="177" height="47" rx="6" fill="#f4f7fa" stroke="#b9cbd8" stroke-width="1.2"/>
+    <text x="303.5" y="61.5" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">Dependencies</text>
+    <text x="303.5" y="78.5" fill="#172d43" font-size="13.5" font-weight="400" text-anchor="middle">requirements.txt</text>
+    <rect x="409" y="40" width="177" height="47" rx="6" fill="#f4f7fa" stroke="#b9cbd8" stroke-width="1.2"/>
+    <text x="497.5" y="61.5" fill="#172d43" font-size="14.5" font-weight="700" text-anchor="middle">YAML configuration</text>
+    <text x="497.5" y="78.5" fill="#172d43" font-size="13.5" font-weight="400" text-anchor="middle">app.yaml</text>
+    <rect x="603" y="40" width="176" height="47" rx="6" fill="#f4f7fa" stroke="#b9cbd8" stroke-width="1.2"/>
+    <text x="691.0" y="61.5" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">Pretrained model</text>
+    <text x="691.0" y="78.5" fill="#172d43" font-size="13.5" font-weight="400" text-anchor="middle">MedNIST only</text>
+    <path d="M109.5 87 V103 H691 V87 M303.5 87 V103 M497.5 87 V103" fill="none" stroke="#265776" stroke-width="1.55"/>
+    <path d="M109.5 103 V112 M105.5 111 L109.5 116 L113.5 111" fill="none" stroke="#265776" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="21" y="119" width="177" height="52" rx="6" fill="#eaf3f8" stroke="#83a9c1" stroke-width="1.2"/>
+    <text x="109.5" y="143.0" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">Packager</text>
+    <text x="109.5" y="160.0" fill="#172d43" font-size="13.5" font-weight="400" text-anchor="middle">MONAI Deploy</text>
+    <rect x="215" y="119" width="177" height="52" rx="6" fill="#265776" stroke="#265776" stroke-width="1.2"/>
+    <text x="303.5" y="143.0" fill="#ffffff" font-size="14.5" font-weight="700" text-anchor="middle">MAP Docker image</text>
+    <text x="303.5" y="160.0" fill="#ffffff" font-size="13.5" font-weight="400" text-anchor="middle">Local image</text>
+    <rect x="409" y="119" width="177" height="52" rx="6" fill="#eaf3f8" stroke="#83a9c1" stroke-width="1.2"/>
+    <text x="497.5" y="143.0" fill="#172d43" font-size="16" font-weight="700" text-anchor="middle">Runner</text>
+    <text x="497.5" y="160.0" fill="#172d43" font-size="13.5" font-weight="400" text-anchor="middle">MONAI Deploy</text>
+    <rect x="603" y="119" width="176" height="52" rx="6" fill="#f4f7fa" stroke="#b9cbd8" stroke-width="1.2"/>
+    <text x="691.0" y="143.0" fill="#172d43" font-size="14.5" font-weight="700" text-anchor="middle">Execution results</text>
+    <text x="691.0" y="160.0" fill="#172d43" font-size="13.5" font-weight="400" text-anchor="middle">PNG or JSON</text>
+    <path d="M198 145 H208 M207 141 L212 145 L207 149" fill="none" stroke="#265776" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M392 145 H402 M401 141 L406 145 L401 149" fill="none" stroke="#265776" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M586 145 H596 M595 141 L600 145 L595 149" fill="none" stroke="#265776" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

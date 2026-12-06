@@ -80,6 +80,19 @@ python scripts/compare.py mednist-map runs/lab2/official/refactored/output.json 
 
 The selected MedNIST images span all six labels. Several predictions disagree with the dataset labels. The reported confidence is the maximum Softmax score and has no clinical calibration. Docker validation covers the stated x86_64 WSL2 environment.
 
+## Report generation
+
+The PDF renderer uses WeasyPrint with Pango and a complete Traditional Chinese OpenType font, such as Noto Sans CJK TC. Install the renderer in its own virtual environment.
+
+```bash
+uv venv .assets/report-venv
+uv pip install --python .assets/report-venv/bin/python \
+  weasyprint==67.0 markdown-it-py==4.0.0 fonttools==4.61.1
+.assets/report-venv/bin/python scripts/render_report.py /path/to/NotoSansCJKtc-Regular.otf
+```
+
+For a private copy, create `submission/student.json` with `name` and `student_id` as strings. Pass `--student-info submission/student.json` to the same render command to write `submission/MONAI_Deploy_Homework.pdf`. Git ignores the entire submission directory.
+
 ## Repository layout and attribution
 
 | Path | Contents |
